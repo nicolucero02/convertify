@@ -1,8 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/convertify/language-provider";
 
 export function LoadingState() {
+  const { t } = useLanguage();
+
   return (
     <div className="rounded-3xl border border-sky-300/15 bg-sky-300/6 p-6 sm:p-8">
       <div className="flex items-center gap-3">
@@ -21,7 +24,7 @@ export function LoadingState() {
           ))}
         </div>
         <p className="text-sm text-slate-300 sm:text-base">
-          Analyzing hierarchy, clarity, trust, friction, and conversion signals...
+          {t.loading}
         </p>
       </div>
     </div>

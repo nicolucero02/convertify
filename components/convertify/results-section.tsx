@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Copy, RotateCcw } from "lucide-react";
+import { useLanguage } from "@/components/convertify/language-provider";
 import { ResultCard } from "@/components/convertify/result-card";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -18,21 +19,22 @@ export function ResultsSection({
   onRegenerate
 }: ResultsSectionProps) {
   const [copied, setCopied] = useState(false);
+  const { t } = useLanguage();
 
   async function handleCopy() {
     const formatted = [
-      `First Impression: ${analysis.first_impression}`,
+      `${t.first_impression}: ${analysis.first_impression}`,
       "",
-      "UX Issues:",
+      `${t.ux_issues}:`,
       ...analysis.ux_issues.map((item) => `- ${item}`),
       "",
-      "Conversion Issues:",
+      `${t.conversion_issues}:`,
       ...analysis.conversion_issues.map((item) => `- ${item}`),
       "",
-      "Design Feedback:",
+      `${t.design_feedback}:`,
       ...analysis.design_feedback.map((item) => `- ${item}`),
       "",
-      "Improvement Suggestions:",
+      `${t.improvement_suggestions}:`,
       ...analysis.improvement_suggestions.map((item) => `- ${item}`)
     ].join("\n");
 
@@ -51,16 +53,16 @@ export function ResultsSection({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm uppercase tracking-[0.28em] text-sky-200/70">
-            Analysis output
+            {t.results_eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white">
-            What Convertify would call out immediately
+            {t.results_title}
           </h2>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button variant="secondary" onClick={onRegenerate}>
             <RotateCcw className="mr-2 h-4 w-4" />
-            Regenerate
+            {t.button_regenerate}
           </Button>
           <Button variant="secondary" onClick={handleCopy}>
             {copied ? (
@@ -68,7 +70,7 @@ export function ResultsSection({
             ) : (
               <Copy className="mr-2 h-4 w-4" />
             )}
-            {copied ? "Copied" : "Copy results"}
+            {copied ? t.button_copied : t.button_copy}
           </Button>
         </div>
       </div>
@@ -77,7 +79,7 @@ export function ResultsSection({
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(125,211,252,0.14),transparent_35%)]" />
         <div className="relative">
           <p className="text-xs uppercase tracking-[0.3em] text-sky-200/70">
-            First impression
+            {t.first_impression}
           </p>
           <p className="mt-4 max-w-4xl font-display text-2xl leading-9 text-white sm:text-3xl sm:leading-11">
             {analysis.first_impression}
@@ -86,13 +88,10 @@ export function ResultsSection({
       </Card>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <ResultCard title="UX Issues" items={analysis.ux_issues} />
-        <ResultCard title="Conversion Issues" items={analysis.conversion_issues} />
-        <ResultCard title="Design Feedback" items={analysis.design_feedback} />
-        <ResultCard
-          title="Improvement Suggestions"
-          items={analysis.improvement_suggestions}
-        />
+        <ResultCard title={t.ux_issues} items={analysis.ux_issues} />
+        <ResultCard title={t.conversion_issues} items={analysis.conversion_issues} />
+        <ResultCard title={t.design_feedback} items={analysis.design_feedback} />
+        <ResultCard title={t.improvement_suggestions} items={analysis.improvement_suggestions} />
       </div>
     </motion.section>
   );
